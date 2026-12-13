@@ -10,7 +10,7 @@
     {
       "name": "changelog",
       "description": "Skill que cria e mantém changelogs no padrão Keep a Changelog: SemVer para projetos de software (CHANGELOG.md) e entradas por data para wikis e documentação.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./",
       "category": "productivity"
     }

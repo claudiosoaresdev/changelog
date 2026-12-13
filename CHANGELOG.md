@@ -6,6 +6,21 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- Script `scripts/changelog.mjs` (sem dependências): `detect`, `init`, `add`, `suggest-bump`, `release` e `check`, com 13 testes no CI.
+
+### Changed
+
+- Bloco "Versão atual" documentado como convenção da skill (opcional), não como parte do Keep a Changelog. Arquivos com outro estilo são respeitados.
+- `SKILL.md` reescrito: fluxo curto com o script, regras de decisão e detalhes movidos para `references/regras.md` e `references/modo-wiki.md`. Descrição com metade do tamanho.
+
+### Removed
+
+- Referências ao vault pessoal, à skill `wiki-obsidian` e nomes de ferramenta do claude.ai (`view`, `str_replace`): a skill agora funciona em qualquer agente.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -19,5 +34,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - README com instalação no Claude Code, Codex, Antigravity e claude.ai.
 - Validação automática da skill no GitHub Actions.
 
-[Unreleased]: https://github.com/claudiosoaresdev/changelog/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/claudiosoaresdev/changelog/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/claudiosoaresdev/changelog/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/claudiosoaresdev/changelog/releases/tag/v1.0.0

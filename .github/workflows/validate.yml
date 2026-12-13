@@ -18,3 +18,7 @@ jobs:
           node-version: 24
       - name: Validar skill, manifests e scripts
         run: node .github/scripts/validate.mjs
+      - name: Testes
+        run: node --test 'tests/*.test.mjs'
+      - name: O próprio CHANGELOG.md segue a skill
+        run: node skills/changelog/scripts/changelog.mjs check --mode software

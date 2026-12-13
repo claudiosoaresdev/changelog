@@ -1,23 +1,7 @@
-# Wiki Changelog
+# Changelog
 
-Todas as mudanças feitas na wiki serão registradas neste arquivo.
+Todas as mudanças desta documentação são registradas neste arquivo.
 
-O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), adaptado para documentação em wiki (versionamento por data, não Semantic Versioning).
-
-As mudanças são agrupadas nas categorias:
-- **Added** — novos documentos, pastas ou seções criadas
-- **Changed** — documentos ou seções atualizadas
-- **Removed** — documentos ou seções removidas
-
-Ordem das entradas: **mais recentes no topo, mais antigas embaixo** — vale para datas, para as categorias dentro de cada data e para os itens dentro de cada categoria. Ver `wiki/changelog/changelog.md` para detalhes.
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), adaptado para documentação: entradas por data (DD/MM/YYYY), sem versionamento semântico. Categorias: **Added** (criado), **Changed** (atualizado) e **Removed** (removido). Mais recentes no topo.
 
 ## [Unreleased]
-
-### Added
--
-
-### Changed
--
-
-### Removed
--

@@ -19,16 +19,30 @@ Agentes de IA mudam muita coisa em pouco tempo, e o changelog é o primeiro a fi
 | Versão | SemVer (`## [1.4.0] - 2026-12-13`) | Data (`## [13/12/2026]`) |
 | Data | ISO `YYYY-MM-DD` | `DD/MM/YYYY` |
 
-Na dúvida, a skill pergunta em vez de adivinhar o modo. O modo wiki segue a convenção de notas com prefixo numérico (`00-`, `01-`…) e wikilinks do Obsidian.
+Na dúvida, a skill pergunta em vez de adivinhar o modo. Se o changelog do projeto já segue outro estilo, ela respeita o estilo existente.
 
 ## O que a skill faz
+
+O trabalho mecânico fica com um script Node sem dependências (`scripts/changelog.mjs`), testado no CI: o agente decide a categoria e o texto, e o script grava na posição certa, faz o release e valida o arquivo.
 
 - **Registra mudanças** na seção `[Unreleased]`, nas categorias do Keep a Changelog: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`.
 - **Mantém a ordem** cronológica reversa (versões, categorias e itens).
 - **Faz o release:** escolhe o bump (major, minor ou patch) pelas categorias, promove o `[Unreleased]`, atualiza a versão no manifest e os links de comparação no fim do arquivo.
 - **Sinaliza breaking changes** com uma seção própria.
-- **Mantém a versão igual** no changelog, no manifest e onde mais ela aparecer.
-- **No modo wiki,** usa wikilinks do Obsidian para as notas citadas (com o MCP do Obsidian, se estiver disponível).
+- **Mantém a versão igual** no changelog, no `package.json` e no cabeçalho, e avisa quando outro manifest precisa ser atualizado à mão.
+- **Valida** o arquivo (`check`): `[Unreleased]` no topo, datas, ordem das versões, categorias, itens vazios e versão do manifest.
+- **No modo wiki,** linka as notas citadas (wikilinks no Obsidian, links Markdown fora dele).
+
+### O script
+
+| Comando | O que faz |
+| --- | --- |
+| `detect` | Descobre o modo, o arquivo, o manifest e as versões |
+| `init` | Cria o changelog a partir do template |
+| `add <Categoria> "<texto>"` | Põe o item no topo da categoria certa |
+| `suggest-bump` | Diz se o release é major, minor ou patch |
+| `release [bump]` | Promove o `[Unreleased]`, atualiza cabeçalho, links e `package.json` |
+| `check` | Valida o arquivo e sai com erro se algo estiver fora do padrão |
 
 ## Comandos
 
@@ -48,6 +62,7 @@ Nada. A skill só escreve no arquivo de changelog e, no release, na versão do m
 ## Requisitos
 
 - Um agente com acesso aos arquivos do projeto (Claude Code, Codex, Antigravity ou outro).
+- Node.js 18+ para o script. Sem Node, o agente segue as mesmas regras à mão.
 - Opcional: MCP do Obsidian, para o modo wiki em vaults do Obsidian.
 
 ## Instalação
@@ -108,7 +123,11 @@ Depois de instalar, abra uma sessão nova para o agente carregar a skill.
 
 ```
 skills/changelog/
-├── SKILL.md                                   # regras dos dois modos e fluxo dos comandos
+├── SKILL.md                                   # fluxo e regras de decisão
+├── scripts/changelog.mjs                      # detect, init, add, suggest-bump, release, check
+├── references/
+│   ├── regras.md                              # categorias, ordem, SemVer e antipadrões
+│   └── modo-wiki.md                           # wiki, links entre notas e MCP do Obsidian
 ├── templates/
 │   ├── 00-template-changelog-software.md
 │   └── 01-template-changelog-wiki.md
